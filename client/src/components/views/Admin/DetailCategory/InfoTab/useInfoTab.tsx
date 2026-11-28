@@ -1,6 +1,7 @@
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useForm } from "react-hook-form";
+import * as yup from "yup";
+
 const schemaUpdateInfo = yup.object().shape({
     name: yup.string().required("Please input name."),
     description: yup.string().required("Please input description."),
@@ -17,14 +18,13 @@ const useInfoTab = () => {
         resolver: yupResolver(schemaUpdateInfo),
     });
 
-
     return {
         controlUpdateInfo,
         handleSubmitUpdateInfo,
         errorsUpdateInfo,
         resetUpdateInfo,
         setValueUpdateInfo,
-    }
-}
+    };
+};
 
-export default useInfoTab
+export default useInfoTab;
