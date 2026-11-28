@@ -60,11 +60,14 @@ const IconTab = (props: PropTypes) => {
                 >
                     <div className="flex flex-col gap-2">
                         <p className="text-sm font-medium text-default-700">Current Icon</p>
-                        <Skeleton
-                            isLoaded={!!currentIcon}
-                            className="aspect-square rounded-lg"
-                        >
-                            <Image src={currentIcon} alt="icon" fill className="!relative" />
+                        <Skeleton isLoaded={!!currentIcon} className="rounded-lg">
+                            <Image
+                                src={currentIcon}
+                                alt="icon"
+                                width={300}
+                                height={100}
+                                className="!relative h-72 w-full rounded-lg"
+                            />
                         </Skeleton>
                     </div>
                     <Controller
