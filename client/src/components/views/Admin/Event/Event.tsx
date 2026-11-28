@@ -47,9 +47,9 @@ const Event = () => {
                         <Image
                             src={`${cellValue}`}
                             alt="icon"
-                            width={200}
-                            height={100}
-                            className="aspect-video w-36 rounded-lg object-cover"
+                            width={300}
+                            height={200}
+                            className="rounded-lg h-32"
                         />
                     );
                 case "isPublish":
