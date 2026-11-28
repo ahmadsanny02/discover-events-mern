@@ -9,7 +9,6 @@ import {
     SelectItem,
     Skeleton,
     Spinner,
-    Textarea,
 } from "@nextui-org/react";
 import useInfoTab from "./useInfoTab";
 import { Controller } from "react-hook-form";
@@ -85,6 +84,7 @@ const InfoTab = (props: PropTypes) => {
                                     {...field}
                                     label="Status"
                                     variant="bordered"
+                                    labelPlacement="outside"
                                     isInvalid={errorsUpdateInfo.isShow !== undefined}
                                     errorMessage={errorsUpdateInfo.isShow?.message}
                                     disallowEmptySelection
