@@ -46,9 +46,9 @@ const Category = () => {
                         <Image
                             src={`${cellValue}`}
                             alt="icon"
-                            width={100}
+                            width={300}
                             height={200}
-                            className="h-32 w-52 object-cover"
+                            className="rounded-lg h-32"
                         />
                     );
                 case "actions":
