@@ -9,15 +9,15 @@ const useDetailBanner = () => {
     const { query, isReady } = useRouter();
     const { setToaster } = useContext(ToasterContext);
 
-    const getBannerById = async (id: string) => {
-        const { data } = await bannerServices.getBannerById(id);
+    const getBannerById = async () => {
+        const { data } = await bannerServices.getBannerById(`${query.id}`);
 
         return data.data;
     };
 
     const { data: dataBanner, refetch: refetchBanner } = useQuery({
         queryKey: ["Banner"],
-        queryFn: () => getBannerById(`${query.id}`),
+        queryFn: getBannerById,
         enabled: isReady,
     });
 
