@@ -59,12 +59,17 @@ const CoverTab = (props: PropTypes) => {
                     onSubmit={handleSubmitUpdateCover(onUpdate)}
                 >
                     <div className="flex flex-col gap-2">
-                        <p className="text-sm font-medium text-default-700">Current Cover</p>
-                        <Skeleton
-                            isLoaded={!!currentCover}
-                            className="aspect-video rounded-lg"
-                        >
-                            <Image src={currentCover} alt="Cover" fill className="!relative rounded-lg" />
+                        <p className="text-sm font-medium text-default-700">
+                            Current Cover
+                        </p>
+                        <Skeleton isLoaded={!!currentCover} className="rounded-lg">
+                            <Image
+                                src={currentCover}
+                                alt="Cover"
+                                width={300}
+                                height={100}
+                                className="!relative h-72 w-full rounded-lg"
+                            />
                         </Skeleton>
                     </div>
                     <Controller
