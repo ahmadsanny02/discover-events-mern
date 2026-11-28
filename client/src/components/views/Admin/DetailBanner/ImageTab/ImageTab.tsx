@@ -33,9 +33,6 @@ const ImageTab = (props: PropTypes) => {
         handleSubmitUpdateImage,
         errorsUpdateImage,
         resetUpdateImage,
-        watchUpdateImage,
-        getValuesUpdateImage,
-        setValueUpdateImage,
 
         preview,
     } = useImageTab();
@@ -49,9 +46,9 @@ const ImageTab = (props: PropTypes) => {
     return (
         <Card className="w-full p-4 lg:w-1/2">
             <CardHeader className="flex flex-col items-center">
-                <h1 className="w-full text-xl font-bold">Category Image</h1>
+                <h1 className="w-full text-xl font-bold">Banner Image</h1>
                 <p className="w-full text-small text-default-400">
-                    Manage Image of this category.
+                    Manage image of this banner.
                 </p>
             </CardHeader>
             <CardBody>
@@ -60,12 +57,20 @@ const ImageTab = (props: PropTypes) => {
                     onSubmit={handleSubmitUpdateImage(onUpdate)}
                 >
                     <div className="flex flex-col gap-2">
-                        <p className="text-sm font-medium text-default-700">Current Image</p>
+                        <p className="text-sm font-medium text-default-700">
+                            Current Image
+                        </p>
                         <Skeleton
-                            isLoaded={!!currentImage}
-                            className="aspect-square rounded-lg"
+                            isLoaded={currentImage !== undefined}
+                            className="rounded-lg"
                         >
-                            <Image src={currentImage} alt="Image" fill className="!relative" />
+                            <Image
+                                src={currentImage}
+                                alt="Image"
+                                width={300}
+                                height={100}
+                                className="!relative h-72 w-full rounded-lg"
+                            />
                         </Skeleton>
                     </div>
                     <Controller
