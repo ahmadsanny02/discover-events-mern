@@ -76,7 +76,7 @@ export default {
                 password,
             });
 
-            response.success(res, result, "Success registration!");
+            response.success(res, result, "Successfully registration!");
         } catch (error) {
             response.error(res, error, "Failed registration!");
         }
@@ -126,7 +126,7 @@ export default {
 
             const result = await UserModel.findById(user?.id);
 
-            response.success(res, result, "Success get user profile");
+            response.success(res, result, "Successfully get user profile");
         } catch (error) {
             response.error(res, error, "Failed get user profile");
         }
