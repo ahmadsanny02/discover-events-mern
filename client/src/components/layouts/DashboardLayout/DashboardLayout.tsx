@@ -18,14 +18,14 @@ const DashboardLayout = (props: PropTypes) => {
   return (
     <>
       <PageHead title={title} />
-      <div className="max-w-screen-3xl 3xl:container flex">
+      <div className="flex h-screen overflow-hidden max-w-screen-3xl 3xl:container">
         <DashboardLayoutSidebar
           sidebarItems={type === "admin" ? SIDEBAR_ADMIN : SIDEBAR_MEMBER}
           isOpen={open}
         />
-        <div className="h-screen w-full overscroll-y-auto p-8">
+        <div className="w-full h-screen p-8 overflow-y-auto">
           <Navbar
-            className="flex justify-between bg-transparent px-0"
+            className="flex justify-between px-0 bg-transparent"
             isBlurred={false}
             position="static"
             classNames={{ wrapper: "p-0" }}
