@@ -29,10 +29,11 @@ export default {
 
             if (search) {
                 Object.assign(query, {
-                    ...query,
-                    $text: {
-                        $search: search,
-                    },
+                    $or: [
+                        {
+                            title: { $regex: search, $options: "i" },
+                        },
+                    ],
                 });
             }
 
