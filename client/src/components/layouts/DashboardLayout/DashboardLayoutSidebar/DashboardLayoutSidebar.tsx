@@ -33,13 +33,13 @@ const DashboardLayoutSidebar = (props: PropTypes) => {
       )}
     >
       <div className="">
-        <div className="flex w-full justify-center">
+        <div className="flex justify-center w-full">
           <Image
             src="/images/general/logo.svg"
             alt="logo"
             width={180}
             height={60}
-            className="mb-6 w-32"
+            className="w-32 mb-6"
             onClick={() => router.push("/")}
           />
         </div>

@@ -10,9 +10,9 @@ const AuthLayout = (props: PropTypes) => {
     const { children, title } = props;
 
     return (
-        <div className="lg:py flex min-h-screen min-w-full flex-col items-center justify-center gap-10 py-10">
+        <div className="flex flex-col items-center justify-center min-w-full min-h-screen gap-10 py-10 lg:py">
             <PageHead title={title} />
-            <section className="max-w-screen-3xl 3xl:container p-6">
+            <section className="p-6 max-w-screen-3xl 3xl:container">
                 {children}
             </section>
         </div>

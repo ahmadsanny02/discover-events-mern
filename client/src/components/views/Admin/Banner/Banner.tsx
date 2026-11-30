@@ -46,7 +46,7 @@ const Banner = () => {
                             alt="image"
                             width={300}
                             height={200}
-                            className="rounded-lg h-32"
+                            className="h-32 rounded-lg"
                         />
                     );
                 case "isShow":
