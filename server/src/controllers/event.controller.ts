@@ -12,7 +12,7 @@ export default {
 
             const result = await EventModel.create(payload);
 
-            response.success(res, result, "Success create an event");
+            response.success(res, result, "Successfully create an event");
         } catch (error) {
             response.error(res, error, "Failed to create an event");
         }
@@ -31,9 +31,14 @@ export default {
             if (search) {
                 Object.assign(query, {
                     ...query,
-                    $text: {
-                        $search: search,
-                    },
+                    $or: [
+                        {
+                            $name: { $regex: search, $options: "i" }
+                        },
+                        {
+                            $description: { $regex: search, $options: "i" }
+                        }
+                    ]
                 });
             }
 
@@ -53,7 +58,7 @@ export default {
                     total: count,
                     totalPages: Math.ceil(count / limit),
                 },
-                "Success find all event",
+                "Successfully find all event",
             );
         } catch (error) {
             response.error(res, error, "Failed to find all event");
@@ -74,7 +79,7 @@ export default {
                 response.notFound(res, "Failed to find one an event");
             }
 
-            response.success(res, result, "Success find one an event");
+            response.success(res, result, "Successfully find one an event");
         } catch (error) {
             response.error(res, error, "Failed to find one an event");
         }
@@ -92,7 +97,7 @@ export default {
                 new: true,
             });
 
-            response.success(res, result, "Success update an event");
+            response.success(res, result, "Successfully update an event");
         } catch (error) {
             response.error(res, error, "Failed to update an event");
         }
@@ -108,7 +113,7 @@ export default {
 
             const result = await EventModel.findByIdAndDelete(id, { new: true });
 
-            response.success(res, result, "Success remove an event");
+            response.success(res, result, "Successfully remove an event");
         } catch (error) {
             response.error(res, error, "Failed to remove an event");
         }
@@ -120,7 +125,7 @@ export default {
 
             const result = await EventModel.findOne({ slug });
 
-            response.success(res, result, "Success find one by slug an event");
+            response.success(res, result, "Successfully find one by slug an event");
         } catch (error) {
             response.error(res, error, "Failed to find one by slug an event");
         }
