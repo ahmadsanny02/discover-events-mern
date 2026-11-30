@@ -14,7 +14,7 @@ export default {
                 req.file as Express.Multer.File,
             );
 
-            response.success(res, result, "Success upload a file");
+            response.success(res, result, "Successfully upload a file");
         } catch {
             response.error(res, null, "Failed upload a file");
         }
@@ -30,7 +30,7 @@ export default {
                 req.files as Express.Multer.File[],
             );
 
-            response.success(res, result, "Success upload files");
+            response.success(res, result, "Successfully upload files");
         } catch {
             response.error(res, null, "Failed upload files");
         }
@@ -41,7 +41,7 @@ export default {
 
             const result = await uploader.remove(fileUrl);
 
-            response.success(res, result, "Success remove file");
+            response.success(res, result, "Successfully remove file");
         } catch {
             response.error(res, null, "Failed remove file");
         }
