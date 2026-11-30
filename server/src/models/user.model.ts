@@ -5,6 +5,8 @@ import { ROLES } from "../utils/constant";
 import { encrypt } from "./../utils/encryption";
 import mongoose from "mongoose";
 
+export const USER_MODEL_NAME = "User";
+
 export interface User {
     fullName: string;
     username: string;
@@ -91,7 +93,7 @@ UserSchema.post("save", async function (doc) {
         });
     } catch (error) {
         console.log("Error:", error);
-    } 
+    }
 });
 
 UserSchema.methods.toJSON = function () {
@@ -101,6 +103,6 @@ UserSchema.methods.toJSON = function () {
     return user;
 };
 
-const UserModel = mongoose.model("User", UserSchema);
+const UserModel = mongoose.model(USER_MODEL_NAME, UserSchema);
 
 export default UserModel;
