@@ -10,7 +10,7 @@ export default {
             await categoryDAO.validate(req.body);
             const result = await CategoryModel.create(req.body);
 
-            response.success(res, result, "Success create category");
+            response.success(res, result, "Successfully create category");
         } catch (error) {
             response.error(res, error, "Failed create category");
         }
@@ -54,7 +54,7 @@ export default {
                     totalPages: Math.ceil(count / limit),
                     current: page,
                 },
-                "Success find all category",
+                "Successfully find all category",
             );
         } catch (error) {
             response.error(res, error, "Failed find all category");
@@ -74,7 +74,7 @@ export default {
                 response.notFound(res, "Failed to find one a category");
             }
 
-            response.success(res, result, "Success find one a category");
+            response.success(res, result, "Successfully find one a category");
         } catch (error) {
             response.error(res, error, "Failed find one a category");
         }
@@ -91,7 +91,7 @@ export default {
                 new: true,
             });
 
-            response.success(res, result, "Success updated a category");
+            response.success(res, result, "Successfully updated a category");
         } catch (error) {
             response.error(res, error, "Failed update a category");
         }
@@ -106,7 +106,7 @@ export default {
 
             const result = await CategoryModel.findByIdAndDelete(id, { new: true });
 
-            response.success(res, result, "Success remove a category");
+            response.success(res, result, "Successfully remove a category");
         } catch (error) {
             response.error(res, error, "Failed remove a category");
         }
