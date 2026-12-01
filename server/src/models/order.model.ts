@@ -12,7 +12,7 @@ export const orderDAO = Yup.object({
     createdBy: Yup.string().required(),
     events: Yup.string().required(),
     ticket: Yup.string().required(),
-    quantity: Yup.string().required(),
+    quantity: Yup.number().required(),
 });
 
 export type TypeOrder = Yup.InferType<typeof orderDAO>;
