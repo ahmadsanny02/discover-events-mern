@@ -56,6 +56,6 @@ export default {
         const publicId = getPublicIdFromFileUrl(fileUrl);
         const result = await cloudinary.uploader.destroy(publicId);
 
-        return result
+        return result;
     },
 };
