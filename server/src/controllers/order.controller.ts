@@ -21,7 +21,7 @@ export default {
 
             if (!ticket) return response.notFound(res, "Ticket not found");
 
-            if (+ticket.quantity < +payload.quantity) {
+            if (ticket.quantity < payload.quantity) {
                 return response.error(res, null, "Ticket quantity is not enough");
             }
 
