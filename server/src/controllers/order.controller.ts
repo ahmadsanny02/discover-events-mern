@@ -86,7 +86,7 @@ export default {
 
             const result = await OrderModel.findOne({ orderId });
 
-            if (!result) return response.notFound(res, "Order not found")
+            if (!result) return response.notFound(res, "Order not found");
 
             response.success(res, result, "Successfully to find one an order");
         } catch (error) {
