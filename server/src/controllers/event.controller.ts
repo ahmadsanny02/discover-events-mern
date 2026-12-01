@@ -20,18 +20,17 @@ export default {
 
     async findAll(req: IReqUser, res: Response) {
         try {
-
             const buildQuery = (filter: any) => {
-                let query: FilterQuery<TypeEvent> = {}
+                let query: FilterQuery<TypeEvent> = {};
 
-                if (filter.search) query.$text = { $search: filter.search }
-                if (filter.category) query.category = filter.category
-                if (filter.isOnline) query.isOnline = filter.isOnline
-                if (filter.isPublish) query.isPublish = filter.isPublish
-                if (filter.isFeatured) query.isFeatured = filter.isFeatured
+                if (filter.search) query.$text = { $search: filter.search };
+                if (filter.category) query.category = filter.category;
+                if (filter.isOnline) query.isOnline = filter.isOnline;
+                if (filter.isPublish) query.isPublish = filter.isPublish;
+                if (filter.isFeatured) query.isFeatured = filter.isFeatured;
 
-                return query
-            }
+                return query;
+            };
 
             const {
                 limit = 10,
@@ -55,6 +54,7 @@ export default {
                 .limit(+limit)
                 .skip((+page - 1) * +limit)
                 .sort({ createdAt: -1 })
+                .lean()
                 .exec();
 
             const count = await EventModel.countDocuments(query);
