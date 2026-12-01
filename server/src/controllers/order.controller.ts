@@ -94,9 +94,32 @@ export default {
         }
     },
 
-    async findAllByMember(req: IReqUser, res: Response) { },
+    async findAllByMember(req: IReqUser, res: Response) {
+        try {
 
-    async completed(req: IReqUser, res: Response) { },
-    async pending(req: IReqUser, res: Response) { },
-    async cancellled(req: IReqUser, res: Response) { },
+        } catch (error) {
+            response.error(res, error, "Failed to find all orders by member");
+        }
+    },
+
+    async completed(req: IReqUser, res: Response) {
+        try {
+        } catch (error) {
+            response.error(res, error, "Failed to find all completed orders");
+        }
+    },
+
+    async pending(req: IReqUser, res: Response) {
+        try {
+        } catch (error) {
+            response.error(res, error, "Failed to find all pending orders");
+        }
+    },
+
+    async cancelled(req: IReqUser, res: Response) {
+        try {
+        } catch (error) {
+            response.error(res, error, "Failed to find all cancelled orders");
+        }
+    },
 };
