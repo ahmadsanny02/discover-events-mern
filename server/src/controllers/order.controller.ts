@@ -1,9 +1,15 @@
 import { Response } from "express";
 import { IReqUser } from "../utils/interfaces";
 import response from "../utils/response";
-import OrderModel, { orderDAO, TypeOrder } from "../models/order.model";
+import OrderModel, {
+    orderDAO,
+    OrderStatus,
+    TypeOrder,
+    TypeVoucher,
+} from "../models/order.model";
 import TicketModel from "../models/ticket.model";
 import { FilterQuery } from "mongoose";
+import { getId } from "../utils/id";
 
 export default {
     async create(req: IReqUser, res: Response) {
@@ -96,7 +102,6 @@ export default {
 
     async findAllByMember(req: IReqUser, res: Response) {
         try {
-
         } catch (error) {
             response.error(res, error, "Failed to find all orders by member");
         }
@@ -104,22 +109,63 @@ export default {
 
     async completed(req: IReqUser, res: Response) {
         try {
+            const { orderId } = req.params;
+
+            const userId = req.user?.id;
+
+            const order = await OrderModel.findOne({ orderId, createdBy: userId });
+
+            if (!order) return response.notFound(res, "Order not found");
+
+            if (order.status === OrderStatus.COMPLETED)
+                return response.error(res, null, "Order is already completed");
+
+            const vouchers: TypeVoucher[] = Array.from(
+                { length: order.quantity },
+                () => {
+                    return {
+                        isPrint: false,
+                        voucherId: getId(),
+                    } as TypeVoucher;
+                },
+            );
+
+            const result = await OrderModel.findOneAndUpdate(
+                { orderId, createdBy: userId },
+                { vouchers, status: OrderStatus.COMPLETED },
+                { new: true },
+            );
+
+            const ticket = await TicketModel.findById(order.ticket);
+
+            if (!ticket) return response.notFound(res, "Ticket and order not found");
+
+            await TicketModel.updateOne(
+                {
+                    _id: ticket._id,
+                },
+                {
+                    quantity: ticket.quantity - order.quantity,
+                },
+            );
+
+            response.success(res, result, "Successfully to complete an order");
         } catch (error) {
-            response.error(res, error, "Failed to find all completed orders");
+            response.error(res, error, "Failed to complete an order");
         }
     },
 
     async pending(req: IReqUser, res: Response) {
         try {
         } catch (error) {
-            response.error(res, error, "Failed to find all pending orders");
+            response.error(res, error, "Failed to pending an order");
         }
     },
 
     async cancelled(req: IReqUser, res: Response) {
         try {
         } catch (error) {
-            response.error(res, error, "Failed to find all cancelled orders");
+            response.error(res, error, "Failed to cancel an order");
         }
     },
 };
