@@ -15,8 +15,8 @@ interface IEvent {
     isOnline?: boolean | string;
     isPublish?: boolean | string;
     description?: string;
-    startDate?: string;
-    endDate?: string;
+    startDate?: string | DateValue;
+    endDate?: string | DateValue;
     location?: {
         address: string;
         region: string;
@@ -26,8 +26,6 @@ interface IEvent {
 }
 
 interface IEventForm extends IEvent {
-    startDate?: DateValue;
-    endDate?: DateValue;
     region?: string;
     address?: string;
     latitude?: string;
