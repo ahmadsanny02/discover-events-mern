@@ -40,6 +40,7 @@ const AddEventModal = (props: PropTypes) => {
         handleAddEvent,
         isPendingMutateAddEvent,
         isSuccessMutateAddEvent,
+        setValue,
 
         preview,
         handleUploadBanner,
@@ -67,6 +68,11 @@ const AddEventModal = (props: PropTypes) => {
         isPendingMutateUploadFile ||
         isPendingMutateDeleteFile;
 
+    useEffect(() => {
+        setValue("startDate", now(getLocalTimeZone()));
+        setValue("endDate", now(getLocalTimeZone()));
+    }, [onOpenChange]);
+
     return (
         <Modal
             onOpenChange={onOpenChange}
@@ -81,7 +87,7 @@ const AddEventModal = (props: PropTypes) => {
                     <ModalBody>
                         <div className="flex flex-col gap-2">
                             <p className="text-sm font-bold">Information</p>
-                            <div className="flex flex-col gap-4 mb-4">
+                            <div className="mb-4 flex flex-col gap-4">
                                 <Controller
                                     name="name"
                                     control={control}
@@ -206,6 +212,22 @@ const AddEventModal = (props: PropTypes) => {
                                     )}
                                 />
                                 <Controller
+                                    name="description"
+                                    control={control}
+                                    render={({ field }) => (
+                                        <Textarea
+                                            {...field}
+                                            label="Description"
+                                            variant="bordered"
+                                            isInvalid={errors.description !== undefined}
+                                            errorMessage={errors.description?.message}
+                                        />
+                                    )}
+                                />
+                            </div>
+                            <p className="text-sm font-bold">Location</p>
+                            <div className="mb-4 flex flex-col gap-4">
+                                <Controller
                                     name="isOnline"
                                     control={control}
                                     render={({ field }) => (
@@ -224,35 +246,6 @@ const AddEventModal = (props: PropTypes) => {
                                                 Offline
                                             </SelectItem>
                                         </Select>
-                                    )}
-                                />
-                                <Controller
-                                    name="description"
-                                    control={control}
-                                    render={({ field }) => (
-                                        <Textarea
-                                            {...field}
-                                            label="Description"
-                                            variant="bordered"
-                                            isInvalid={errors.description !== undefined}
-                                            errorMessage={errors.description?.message}
-                                        />
-                                    )}
-                                />
-                            </div>
-                            <p className="text-sm font-bold">Location</p>
-                            <div className="flex flex-col gap-4 mb-4">
-                                <Controller
-                                    name="address"
-                                    control={control}
-                                    render={({ field }) => (
-                                        <Input
-                                            {...field}
-                                            label="Address"
-                                            variant="bordered"
-                                            isInvalid={errors.address !== undefined}
-                                            errorMessage={errors.address?.message}
-                                        />
                                     )}
                                 />
                                 <Controller
@@ -280,6 +273,19 @@ const AddEventModal = (props: PropTypes) => {
                                                 </AutocompleteItem>
                                             )}
                                         </Autocomplete>
+                                    )}
+                                />
+                                <Controller
+                                    name="address"
+                                    control={control}
+                                    render={({ field }) => (
+                                        <Input
+                                            {...field}
+                                            label="Address"
+                                            variant="bordered"
+                                            isInvalid={errors.address !== undefined}
+                                            errorMessage={errors.address?.message}
+                                        />
                                     )}
                                 />
                                 <Controller
@@ -338,11 +344,7 @@ const AddEventModal = (props: PropTypes) => {
                         >
                             Cancel
                         </Button>
-                        <Button
-                            color="danger"
-                            type="submit"
-                            disabled={disabledSubmit}
-                        >
+                        <Button color="danger" type="submit" disabled={disabledSubmit}>
                             {isPendingMutateAddEvent ? (
                                 <Spinner size="sm" color="white" />
                             ) : (
