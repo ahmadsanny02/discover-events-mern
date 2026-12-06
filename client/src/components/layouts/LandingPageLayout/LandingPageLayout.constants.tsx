@@ -1,3 +1,5 @@
+import { FaFacebook, FaInstagram } from "react-icons/fa6";
+
 const NAV_ITEMS = [
     {
         label: "Home",
@@ -22,4 +24,17 @@ const BUTTON_ITEMS = [
     },
 ];
 
-export { NAV_ITEMS, BUTTON_ITEMS };
+const SOCIAL_ITEMS = [
+    {
+        label: "Instagram",
+        href: "instagram.com",
+        icon: <FaInstagram />,
+    },
+    {
+        label: "Facebook",
+        href: "facebook.com",
+        icon: <FaFacebook />,
+    },
+];
+
+export { NAV_ITEMS, BUTTON_ITEMS, SOCIAL_ITEMS };

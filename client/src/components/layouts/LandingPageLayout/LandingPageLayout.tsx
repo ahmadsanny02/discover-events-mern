@@ -1,6 +1,7 @@
 import PageHead from "@/components/commons/PageHead";
 import { Fragment } from "react";
 import LandingPageLayoutNavbar from "./LandingPageLayoutNavbar";
+import LandingPageLayoutFooter from "./LandingPageLayoutFooter";
 
 interface PropTypes {
     children: React.ReactNode;
@@ -14,9 +15,10 @@ const LandingPageLayout = (props: PropTypes) => {
         <Fragment>
             <PageHead title={title} />
             <LandingPageLayoutNavbar />
-            <div className="max-w-screen-3xl 3xl:container py-10 md:p-6">
+            <div className="py-10 md:p-6">
                 {children}
             </div>
+            <LandingPageLayoutFooter />
         </Fragment>
     );
 };
