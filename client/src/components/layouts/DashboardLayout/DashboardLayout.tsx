@@ -18,7 +18,7 @@ const DashboardLayout = (props: PropTypes) => {
   return (
     <>
       <PageHead title={title} />
-      <div className="flex h-screen overflow-hidden max-w-screen-3xl 3xl:container">
+      <div className="flex h-screen overflow-hidden max-w-screen-2xl 2xl:container">
         <DashboardLayoutSidebar
           sidebarItems={type === "admin" ? SIDEBAR_ADMIN : SIDEBAR_MEMBER}
           isOpen={open}
