@@ -29,12 +29,12 @@ const useHome = () => {
         return data;
     };
 
-    const currentEventQuery = `limit=${LIMIT_EVENT}&page=${PAGE_DEFAULT}&isPublished=`;
+    const currentEventQuery = `limit=${LIMIT_EVENT}&page=${PAGE_DEFAULT}&isPublish=true`;
 
     const { data: dataFeaturedEvents, isLoading: isLoadingFeaturedEvents } =
         useQuery({
             queryKey: ["FeaturedEvents"],
-            queryFn: () => getEvents(`${currentEventQuery}true&isFeatured=true`),
+            queryFn: () => getEvents(`${currentEventQuery}&isFeatured=true`),
             enabled: true,
         });
 
