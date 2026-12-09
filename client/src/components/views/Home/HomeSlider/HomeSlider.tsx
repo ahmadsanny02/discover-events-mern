@@ -25,20 +25,20 @@ const HomeSlider = (props: PropTypes) => {
                     spaceBetween={30}
                     loop
                     modules={[Autoplay, Pagination]}
-                    className="h-full w-full rounded-2xl"
+                    className="w-full h-full rounded-2xl"
                     autoplay={{
                         delay: 2500,
                         disableOnInteraction: false,
                     }}
                 >
                     {banners?.map((banner: IBanner) => (
-                        <SwiperSlide key={banner._id}>
+                        <SwiperSlide className="" key={banner._id}>
                             <Image
                                 src={banner.image as string}
                                 alt={banner.title as string}
                                 width={1920}
-                                height={1080}
-                                className="h-[80%] w-full rounded-2xl object-cover lg:h-[90%]"
+                                height={800}
+                                className="h-[80%] w-full object-cover lg:h-[90%]"
                             />
                         </SwiperSlide>
                     ))}
