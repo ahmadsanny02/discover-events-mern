@@ -38,7 +38,7 @@ const HomeSlider = (props: PropTypes) => {
                                 alt={banner.title as string}
                                 width={1920}
                                 height={800}
-                                className="h-[80%] w-full object-cover lg:h-[90%]"
+                                className="h-[80%] w-full object-fill lg:h-[90%]"
                             />
                         </SwiperSlide>
                     ))}
