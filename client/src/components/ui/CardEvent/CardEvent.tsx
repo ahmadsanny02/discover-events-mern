@@ -32,7 +32,7 @@ const CardEvent = (props: PropTypes) => {
                             src={`${event?.banner}`}
                             width={1920}
                             height={1080}
-                            className="object-contain w-full rounded-lg aspect-video"
+                            className="object-fill w-full rounded-lg aspect-video"
                         />
                     </CardBody>
                     <CardFooter className="flex flex-col items-start">
