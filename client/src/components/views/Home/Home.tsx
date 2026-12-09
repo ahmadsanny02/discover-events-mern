@@ -27,12 +27,12 @@ const Home = () => {
             />
             <Skeleton
                 isLoaded={!isLoadingBanners}
-                className="mb-16 h-[20vw] w-full rounded-2xl"
+                className="mx-6 mb-16 rounded-2xl"
             >
                 <Image
                     src={dataBanners && dataBanners?.data[1]?.image}
                     alt="Banner"
-                    className="h-[20vw] w-full rounded-2xl object-fill"
+                    className="object-fill h-[40vw] lg:h-[20vw] rounded-2xl"
                     width={1920}
                     height={800}
                 />
