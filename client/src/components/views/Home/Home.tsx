@@ -1,8 +1,9 @@
 import { Skeleton } from "@nextui-org/react";
-import HomeList from "./HomeList";
+import HomeEventList from "./HomeEventList";
 import HomeSlider from "./HomeSlider";
 import useHome from "./useHome";
 import Image from "next/image";
+import HomeCategoryList from "./HomeCategoryList";
 
 const Home = () => {
     const {
@@ -10,6 +11,8 @@ const Home = () => {
         isLoadingBanners,
         dataFeaturedEvents,
         isLoadingFeaturedEvents,
+        dataCategories,
+        isLoadingCategories,
         dataLatestEvents,
         isLoadingLatestEvents,
     } = useHome();
@@ -20,7 +23,7 @@ const Home = () => {
                 banners={dataBanners?.data}
                 isLoadingBanners={isLoadingBanners}
             />
-            <HomeList
+            <HomeEventList
                 title="Featured Event"
                 events={dataFeaturedEvents?.data}
                 isLoading={isLoadingFeaturedEvents}
@@ -37,11 +40,12 @@ const Home = () => {
                     height={800}
                 />
             </Skeleton>
-            <HomeList
+            <HomeEventList
                 title="Latest Event"
                 events={dataLatestEvents?.data}
                 isLoading={isLoadingLatestEvents}
             />
+            <HomeCategoryList categories={dataCategories?.data} isLoading={isLoadingCategories} />
         </div>
     );
 };
