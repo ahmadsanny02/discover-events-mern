@@ -15,7 +15,7 @@ interface PropTypes {
 const HomeSlider = (props: PropTypes) => {
     const { banners, isLoadingBanners } = props;
     return (
-        <div className="mx-6 mb-6 h-[40vw] lg:h-[20vw] lg:mx-0 lg:mb-16">
+        <div className="mx-6 mb-6 h-[40vw] lg:h-[30vw] lg:mx-0 lg:mb-16">
             {!isLoadingBanners ? (
                 <Swiper
                     pagination={{
