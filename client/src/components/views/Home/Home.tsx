@@ -35,7 +35,7 @@ const Home = () => {
                 <Image
                     src={dataBanners && dataBanners?.data[1]?.image}
                     alt="Banner"
-                    className="object-fill h-[40vw] lg:h-[20vw] rounded-2xl"
+                    className="object-fill h-[40vw] lg:h-[30vw] rounded-2xl"
                     width={1920}
                     height={800}
                 />
