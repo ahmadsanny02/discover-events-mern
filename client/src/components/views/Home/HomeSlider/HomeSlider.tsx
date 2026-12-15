@@ -38,6 +38,8 @@ const HomeSlider = (props: PropTypes) => {
                                 alt={banner.title as string}
                                 width={1920}
                                 height={800}
+                                loading="lazy"
+                                unoptimized
                                 className="object-fill w-full h-full"
                             />
                         </SwiperSlide>
