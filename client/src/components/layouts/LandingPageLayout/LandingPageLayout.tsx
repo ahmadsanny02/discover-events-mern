@@ -15,7 +15,7 @@ const LandingPageLayout = (props: PropTypes) => {
         <Fragment>
             <PageHead title={title} />
             <LandingPageLayoutNavbar />
-            <div className="py-10 md:p-6">
+            <div className="py-10 md:p-6 container mx-auto">
                 {children}
             </div>
             <LandingPageLayoutFooter />
