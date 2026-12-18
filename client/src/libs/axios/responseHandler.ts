@@ -11,8 +11,17 @@ const onErrorHandler = (error: Error) => {
     const { response } = error as AxiosError;
     const res = response?.data as ErrorResponseData;
 
-    if (response && res?.data?.name === "TokenExpiredError") {
-        signOut();
+    if (response?.status === 401) {
+        const isProtectedRouter =
+            typeof window !== "undefined" &&
+            (window.location.pathname.startsWith("/admin") ||
+                window.location.pathname.startsWith("/member"));
+
+        if (isProtectedRouter) {
+            signOut({ callbackUrl: "/auth/login" });
+        } else {
+            signOut({ redirect: false });
+        }
     }
 };
 
