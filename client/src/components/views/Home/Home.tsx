@@ -44,6 +44,7 @@ const Home = () => {
                 title="Latest Event"
                 events={dataLatestEvents?.data}
                 isLoading={isLoadingLatestEvents}
+                urlMore="/events?isFeatured=true"
             />
             <HomeCategoryList categories={dataCategories?.data} isLoading={isLoadingCategories} />
         </div>
