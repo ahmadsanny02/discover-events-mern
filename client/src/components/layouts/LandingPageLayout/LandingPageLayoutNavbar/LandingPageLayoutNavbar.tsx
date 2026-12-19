@@ -7,6 +7,7 @@ import {
     DropdownMenu,
     DropdownTrigger,
     Input,
+    Link,
     Navbar,
     NavbarBrand,
     NavbarContent,
@@ -16,7 +17,6 @@ import {
     NavbarMenuToggle,
 } from "@nextui-org/react";
 import Image from "next/image";
-import Link from "next/link";
 import { BUTTON_ITEMS, NAV_ITEMS } from "../LandingPageLayout.constants";
 import { cn } from "@/utils/cn";
 import { useRouter } from "next/router";
@@ -34,7 +34,7 @@ const LandingPageLayoutNavbar = () => {
 
     return (
         <Navbar maxWidth="full" isBordered isBlurred={false} shouldHideOnScroll>
-            <div className="container flex items-center w-full mx-auto md:p-6">
+            <div className="container mx-auto flex w-full items-center md:p-6">
                 <div className="flex items-center gap-8">
                     <NavbarBrand as={Link} href="/">
                         <Image
@@ -51,9 +51,12 @@ const LandingPageLayoutNavbar = () => {
                                 key={`nav-${item.label}`}
                                 as={Link}
                                 href={item.href}
-                                className={cn("font-medium text-default-700 hover:text-danger", {
-                                    "font-bold text-danger-500": router.pathname === item.href,
-                                })}
+                                className={cn(
+                                    "font-medium text-default-700 hover:text-danger",
+                                    {
+                                        "font-bold text-danger-500": router.pathname === item.href,
+                                    },
+                                )}
                             >
                                 {item.label}
                             </NavbarItem>
@@ -120,13 +123,18 @@ const LandingPageLayoutNavbar = () => {
 
                     <NavbarMenu className="gap-4">
                         {NAV_ITEMS.map((item) => (
-                            <NavbarMenuItem
-                                key={`nav-${item.label}`}
-                                className={cn("font-medium text-default-700 hover:text-danger", {
-                                    "font-bold text-danger": router.pathname == item.href,
-                                })}
-                            >
-                                <Link href={item.href}>{item.label}</Link>
+                            <NavbarMenuItem key={`nav-${item.label}`}>
+                                <Link
+                                    href={item.href}
+                                    className={cn(
+                                        "font-medium text-default-700 hover:text-danger",
+                                        {
+                                            "font-bold text-danger": router.pathname == item.href,
+                                        },
+                                    )}
+                                >
+                                    {item.label}
+                                </Link>
                             </NavbarMenuItem>
                         ))}
 
@@ -149,7 +157,7 @@ const LandingPageLayoutNavbar = () => {
                                     <Button
                                         color="danger"
                                         onPress={() => signOut()}
-                                        className="w-full mt-2"
+                                        className="mt-2 w-full"
                                         variant="bordered"
                                         size="md"
                                     >
