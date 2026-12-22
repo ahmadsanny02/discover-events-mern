@@ -8,6 +8,8 @@ import {
     DropdownTrigger,
     Input,
     Link,
+    Listbox,
+    ListboxItem,
     Navbar,
     NavbarBrand,
     NavbarContent,
@@ -15,6 +17,7 @@ import {
     NavbarMenu,
     NavbarMenuItem,
     NavbarMenuToggle,
+    Spinner,
 } from "@nextui-org/react";
 import Image from "next/image";
 import { BUTTON_ITEMS, NAV_ITEMS } from "../LandingPageLayout.constants";
@@ -24,13 +27,23 @@ import { CiSearch } from "react-icons/ci";
 import { signOut, useSession } from "next-auth/react";
 import useLandingPageLayoutNavbar from "./useLandingPageLayoutNavbar";
 import { Fragment } from "react";
+import { IEvent } from "@/types/Event";
 
 const LandingPageLayoutNavbar = () => {
     const router = useRouter();
 
     const session = useSession();
 
-    const { dataProfile } = useLandingPageLayoutNavbar();
+    const {
+        dataProfile,
+        dataEventsSearch,
+        isLoadingEventsSearch,
+        isRefetchingEventsSearch,
+        handleSearch,
+
+        search,
+        setSearch,
+    } = useLandingPageLayoutNavbar();
 
     return (
         <Navbar maxWidth="full" isBordered isBlurred={false} shouldHideOnScroll>
@@ -72,9 +85,42 @@ const LandingPageLayoutNavbar = () => {
                             className="w-[300px]"
                             placeholder="Search Event"
                             startContent={<CiSearch />}
-                            onClear={() => { }}
-                            onChange={() => { }}
+                            onClear={() => setSearch("")}
+                            onChange={handleSearch}
                         />
+                        {search !== "" && (
+                            <Listbox
+                                className="absolute right-0 top-12 rounded-xl border bg-white"
+                                items={dataEventsSearch?.data || []}
+                            >
+                                {!isRefetchingEventsSearch || !isLoadingEventsSearch ? (
+                                    (item: IEvent) => (
+                                        <ListboxItem
+                                            className=""
+                                            key={item._id}
+                                            href={`/events/${item.slug}`}
+                                        >
+                                            <div className="flex items-center gap-2">
+                                                <Image
+                                                    src={`${item.banner}`}
+                                                    alt={`${item.name}`}
+                                                    width={100}
+                                                    height={40}
+                                                    className="w-2/5 rounded-md"
+                                                />
+                                                <p className="line-clamp-2 w-3/5 text-wrap">
+                                                    {item.name}
+                                                </p>
+                                            </div>
+                                        </ListboxItem>
+                                    )
+                                ) : (
+                                    <ListboxItem className="" key="loading">
+                                        <Spinner color="danger" size="sm" />
+                                    </ListboxItem>
+                                )}
+                            </Listbox>
+                        )}
                     </NavbarItem>
 
                     {session.status === "authenticated" ? (
