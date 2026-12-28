@@ -1,4 +1,4 @@
-import { ITicket } from "@/types/Ticket";
+import { ICart, ITicket } from "@/types/Ticket";
 import { convertIDR } from "@/utils/currency";
 import {
     Accordion,
@@ -12,10 +12,12 @@ import { useSession } from "next-auth/react";
 interface PropTypes {
     key?: string;
     ticket: ITicket;
+    cart: ICart;
+    handleAddToCart: () => void
 }
 
 const DetailEventTicket = (props: PropTypes) => {
-    const { key, ticket } = props;
+    const { key, ticket, cart, handleAddToCart } = props;
     const session = useSession();
     return (
         <Card className="px-4 pb-4" key={key}>
@@ -53,7 +55,9 @@ const DetailEventTicket = (props: PropTypes) => {
                         size="md"
                         color="warning"
                         variant="bordered"
-                        className="font-bold text-warning disabled:text-foreground-500 disabled:opacity-20"
+                        className="font-bold text-warning disabled:opacity-20"
+                        disabled={cart?.ticket === ticket._id}
+                        onPress={handleAddToCart}
                     >
                         Add To Cart
                     </Button>

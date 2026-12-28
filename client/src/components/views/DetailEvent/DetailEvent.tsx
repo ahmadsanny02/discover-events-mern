@@ -11,13 +11,20 @@ import { convertTime } from "@/utils/date";
 import Image from "next/image";
 import { ITicket } from "@/types/Ticket";
 import DetailEventTicket from "./DetailEventTicket";
+import DetailEventCart from "./DetailEventCart";
 
 const DetailEvent = () => {
-    const { dataEvent, isLoadingEvent, dataTicket, isLoadingTicket } =
-        useDetailEvent();
+    const {
+        dataEvent,
+        dataTicket,
+        dataTicketInCart,
+        cart,
+        handleAddToCart,
+        handleChangeQuantity,
+    } = useDetailEvent();
     return (
         <div className="px-8 md:px-0">
-            <Skeleton className="w-1/4 h-6 rounded-lg" isLoaded={!!dataEvent?.name}>
+            <Skeleton className="h-6 w-1/4 rounded-lg" isLoaded={!!dataEvent?.name}>
                 <Breadcrumbs>
                     <BreadcrumbItem href="/">Home</BreadcrumbItem>
                     <BreadcrumbItem href="/events">Events</BreadcrumbItem>
@@ -25,18 +32,18 @@ const DetailEvent = () => {
                 </Breadcrumbs>
             </Skeleton>
 
-            <section className="flex flex-col gap-10 mt-4 lg:flex-row">
+            <section className="mt-4 flex flex-col gap-10 lg:flex-row">
                 <div className="w-full lg:w-4/6">
                     <Skeleton
                         isLoaded={!!dataEvent?.name}
-                        className="h-8 mb-2 rounded-lg"
+                        className="mb-2 h-8 rounded-lg"
                     >
                         <h1 className="text-2xl font-semibold text-danger">
                             {dataEvent?.name}
                         </h1>
                     </Skeleton>
                     <Skeleton
-                        className="w-1/2 h-6 mb-2 rounded-lg"
+                        className="mb-2 h-6 w-1/2 rounded-lg"
                         isLoaded={!!dataEvent?.startDate || !!dataEvent?.endDate}
                     >
                         <div className="flex items-center gap-2 text-foreground-500">
@@ -48,7 +55,7 @@ const DetailEvent = () => {
                         </div>
                     </Skeleton>
                     <Skeleton
-                        className="w-1/2 h-6 mb-2 rounded-lg"
+                        className="mb-2 h-6 w-1/2 rounded-lg"
                         isLoaded={!!dataEvent?.isOnline || !!dataEvent?.location}
                     >
                         <div className="flex items-center gap-2 text-foreground-500">
@@ -60,7 +67,7 @@ const DetailEvent = () => {
                         </div>
                     </Skeleton>
                     <Skeleton
-                        className="w-full mb-4 rounded-lg aspect-video"
+                        className="mb-4 aspect-video w-full rounded-lg"
                         isLoaded={!!dataEvent?.banner}
                     >
                         <Image
@@ -68,7 +75,7 @@ const DetailEvent = () => {
                             alt="cover"
                             width={1920}
                             height={1200}
-                            className="object-fill w-full rounded-lg aspect-video"
+                            className="aspect-video w-full rounded-lg object-fill"
                         />
                     </Skeleton>
                     <Tabs aria-label="Tab Detail Event" fullWidth>
@@ -77,7 +84,7 @@ const DetailEvent = () => {
                                 About Event
                             </h2>
                             <Skeleton
-                                className="w-full h-32 mt-2 rounded-lg"
+                                className="mt-2 h-32 w-full rounded-lg"
                                 isLoaded={!!dataEvent?.description}
                             >
                                 <p className="text-foreground-500">{dataEvent?.description}</p>
@@ -87,18 +94,22 @@ const DetailEvent = () => {
                             <h2 className="text-xl font-semibold text-foreground-700">
                                 Ticket
                             </h2>
-                            <div className="flex flex-col gap-8 mt-2">
+                            <div className="mt-2 flex flex-col gap-8">
                                 {dataTicket?.map((ticket: ITicket) => (
                                     <DetailEventTicket
                                         key={`ticket-${ticket._id}`}
                                         ticket={ticket}
+                                        cart={cart}
+                                        handleAddToCart={() => handleAddToCart(`${ticket._id}`)}
                                     />
                                 ))}
                             </div>
                         </Tab>
                     </Tabs>
                 </div>
-                <div className="w-full lg:w-2/6"></div>
+                <div className="w-full lg:w-2/6">
+                    <DetailEventCart cart={cart} dataTicketInCart={dataTicketInCart} onChangeQuantity={handleChangeQuantity} />
+                </div>
             </section>
         </div>
     );
